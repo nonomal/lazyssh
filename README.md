@@ -14,8 +14,8 @@ With lazyssh, you can quickly navigate, connect, manage, and transfer files betw
 
 ### Server Management
 - 📜 Read & display servers from your `~/.ssh/config` in a scrollable list.
-- ➕ Add a new server from the UI by specifying alias, host/IP, username, port, identity file.
-- ✏ Edit existing server entries directly from the UI.
+- ➕ Add a new server from the UI with comprehensive SSH configuration options.
+- ✏ Edit existing server entries directly from the UI with a tabbed interface.
 - 🗑 Delete server entries safely.
 - 📌 Pin / unpin servers to keep favorites at the top.
 - 🏓 Ping server to check status.
@@ -26,11 +26,22 @@ With lazyssh, you can quickly navigate, connect, manage, and transfer files betw
 - 🏷 Tag servers (e.g., prod, dev, test) for quick filtering.
 - ↕️ Sort by alias or last SSH (toggle + reverse).
 
+### Advanced SSH Configuration
+- 🔗 Port forwarding (LocalForward, RemoteForward, DynamicForward).
+- 🚀 Connection multiplexing for faster subsequent connections.
+- 🔐 Advanced authentication options (public key, password, agent forwarding).
+- 🔒 Security settings (ciphers, MACs, key exchange algorithms).
+- 🌐 Proxy settings (ProxyJump, ProxyCommand).
+- ⚙️ Extensive SSH config options organized in tabbed interface.
+
+### Key Management
+- 🔑 SSH key autocomplete with automatic detection of available keys.
+- 📝 Smart key selection with support for multiple keys.
+
 
 ### Upcoming
 - 📁 Copy files between local and servers with an easy picker UI.
-- 📡 Port forwarding (local↔remote) from the UI.
-- 🔑 Enhanced Key Management:
+- 🔑 SSH Key Deployment Features:
     - Use default local public key (`~/.ssh/id_ed25519.pub` or `~/.ssh/id_rsa.pub`)
     - Paste custom public keys manually
     - Generate new keypairs and deploy them
@@ -86,10 +97,15 @@ Fuzzy search functionality to quickly find servers by name, IP address, or tags
 
 ---
 
-### ➕ Add Server
+### ➕ Add/Edit Server
 <img src="./docs/add server.png" alt="Add a new server" width="900" />
 
-User-friendly form interface for adding new SSH connections.
+Tabbed interface for managing SSH connections with extensive configuration options organized into:
+- **Basic** - Host, user, port, keys, tags
+- **Connection** - Proxy, timeouts, multiplexing, canonicalization
+- **Forwarding** - Port forwarding, X11, agent
+- **Authentication** - Keys, passwords, methods, algorithm settings
+- **Advanced** - Security, cryptography, environment, debugging
 
 ---
 
@@ -163,6 +179,14 @@ make run
 | S     | Reverse sort order            |
 | q     | Quit                          |
 
+**In Server Form:**
+| Key    | Action               |
+| ------ | -------------------- |
+| Ctrl+H | Previous tab         |
+| Ctrl+L | Next tab             |
+| Ctrl+S | Save                 |
+| Esc    | Cancel               |
+
 Tip: The hint bar at the top of the list shows the most useful shortcuts.
 
 ---
@@ -175,6 +199,35 @@ Contributions are welcome!
 - If you'd like to contribute, fork the repo and submit a pull request ❤️.
 
 We love seeing the community make Lazyssh better 🚀
+
+### Semantic Pull Requests
+
+This repository enforces semantic PR titles via an automated GitHub Action. Please format your PR title as:
+
+- type(scope): short descriptive subject
+Notes:
+- Scope is optional and should be one of: ui, cli, config, parser.
+
+Allowed types in this repo:
+- feat: a new feature
+- fix: a bug fix
+- improve: quality or UX improvements that are not a refactor or perf
+- refactor: code change that neither fixes a bug nor adds a feature
+- docs: documentation only changes
+- test: adding or refactoring tests
+- ci: CI/CD or automation changes
+- chore: maintenance tasks, dependency bumps, non-code infra
+- revert: reverts a previous commit
+
+Examples:
+- feat(ui): add server pinning and sorting options
+- fix(parser): handle comments at end of Host blocks
+- improve(cli): show friendly error when ssh binary missing
+- refactor(config): simplify backup rotation logic
+- docs: add installation instructions for Homebrew
+- ci: cache Go toolchain and dependencies
+
+Tip: If your PR touches multiple areas, pick the most relevant scope or omit the scope.
 
 ---
 

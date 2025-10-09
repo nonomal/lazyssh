@@ -15,13 +15,25 @@
 package ui
 
 import (
-	"github.com/gdamore/tcell/v2"
-	"github.com/rivo/tview"
+	"net"
+	"sort"
 )
 
-func NewHintBar() *tview.TextView {
-	hint := tview.NewTextView().SetDynamicColors(true)
-	hint.SetBackgroundColor(tcell.Color233)
-	hint.SetText("[#BBBBBB]Press [::b]/[-:-:b] to search…  •  ↑↓ Navigate  •  Enter SSH  •  c Copy SSH  •  g Ping  •  r Refresh  •  a Add  •  e Edit  •  t Tags  •  d Delete  •  p Pin/Unpin  •  s Sort[-]")
-	return hint
+// GetNetworkInterfaces returns a list of available network interface names
+func GetNetworkInterfaces() []string {
+	interfaces, err := net.Interfaces()
+	if err != nil {
+		return []string{}
+	}
+
+	var names []string
+	for _, iface := range interfaces {
+		// Skip down interfaces and loopback for cleaner list
+		if iface.Flags&net.FlagUp != 0 {
+			names = append(names, iface.Name)
+		}
+	}
+
+	sort.Strings(names)
+	return names
 }
